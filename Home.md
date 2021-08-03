@@ -8,4 +8,5 @@ It currently supports downloading LiDAR data from OpenTopography, and vector dat
 # Wiki pages
 * [Package Install Instructions](https://github.com/niwa/geoapis/wiki/Package-Install-Instructions)
   * [Package Requirements](https://github.com/niwa/geoapis/wiki/Package-Requirements)
+* [Basic Usage](https://github.com/niwa/geoapis/wiki/Basic-Usage)
 * [Testing](https://github.com/niwa/geoapis/wiki/Testing)
