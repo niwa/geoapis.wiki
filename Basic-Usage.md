@@ -1,6 +1,6 @@
 **_geoapis_** is designed to be used as a library. See [Package Install](https://github.com/niwa/geoapis/wiki/Package-Install-Instructions) for installation instructions.
 
-# lidar_fetch.OpenTopography
+# lidar_fetch.OpenTopography()
 This class will locally download all LiDAR tiles from datasets within the specified polygon at a specified local directory.
 
 ```
@@ -17,7 +17,7 @@ class OpenTopography:
                  download_limit_gbytes: typing.Union[int, float] = 100, verbose: bool = False)
 ```
 
-# vector_fetch.Linz
+# vector_fetch.Linz()
 This class will locally download all vectors from the specified LINZ Data Service layer within the specified polygon at a specified local directory.
 
 ```
