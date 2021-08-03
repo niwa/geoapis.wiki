@@ -1,10 +1,9 @@
 # Import using pip install git+
 You can use this package by using pip to install the package and dependencies. The following commands show how to do this in a conda terminal using the `environment.yml` in the repository root.
-```
-conda env create -f environment.yml
-conda activate geoapis
-pip install git+https://github.com/niwa/geoapis
-```
+
+`conda env create -f environment.yml `
+
+Equally within any existing environment - as long as it has the required packages you can run `pip install git+https://github.com/niwa/geoapis` to install the latest `main` version of geoapis.
 
 # Check out the repository
 Alternatively, you can checkout the repository and run from source.
