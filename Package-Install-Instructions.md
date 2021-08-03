@@ -1,9 +1,9 @@
 # Import using pip install git+
 You can use this package by using pip to install the package and dependencies. The following commands show how to do this in a conda terminal using the `environment.yml` in the repository root.
 ```
-conda env create -f environment_[windows|linux].yml
-conda activate geofabrics
-pip install git+https://github.com/rosepearson/GeoFabrics
+conda env create -f environment.yml
+conda activate geoapis
+pip install git+https://github.com/niwa/geoapis
 ```
 
 # Check out the repository
