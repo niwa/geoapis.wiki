@@ -24,8 +24,8 @@ This class will locally download all vectors from the specified LINZ Data Servic
 class Linz:
     """ A class to manage fetching Vector data from LINZ.
     API details at: https://www.linz.govt.nz/data/linz-data-service/guides-and-documentation/wfs-spatial-filtering
-    The specified vector layer is queried each time run is called and any vectors passing though the catchment defined
-    in the catchment_polygon are returned. 
+    The specified vector layer is queried each time run is called and any vectors passing though the catchment
+    defined in the catchment_polygon are returned. 
     """
 
     def __init__(self, key: str, catchment_polygon: geopandas.geodataframe.GeoDataFrame, verbose: bool = False):
