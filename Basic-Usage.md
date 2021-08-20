@@ -32,12 +32,13 @@ class Linz/Lris:
     API details at: https://www.ogc.org/standards/wfs or
     https://www.linz.govt.nz/data/linz-data-service/guides-and-documentation/wfs-spatial-filtering
 
-    The specified vector layer is queried each time run is called, and any layer features passing though the optionally
-    defined bounding_polygon are returned. If no bounding_polygon is specified all layer features are returned.
+    The specified vector layer is queried each time run is called, and any layer features passing though the
+    optionally defined bounding_polygon are returned. If no bounding_polygon is specified all layer features 
+    are returned.
 
-    Flexibility exists in the inputs. Only the key is required. If no bounding_polygon is specified all features in a
-    layer will be downloaded. If no crs is specified, the bounding_polygon will be used if the bounding_polygon is
-    specified. If no CRS or bounding_polygon is specified the CRS of the downloaded features will be used. """
+    Flexibility exists in the inputs. Only the key is required. If no bounding_polygon is specified all features
+    in a layer will be downloaded. If no crs is specified, the bounding_polygon will be used if the bounding_polygon
+    is specified. If no CRS or bounding_polygon is specified the CRS of the downloaded features will be used. """
 
     def __init__(self, key: str, crs: int = None, bounding_polygon: geopandas.geodataframe.GeoDataFrame = None,
                  verbose: bool = False):
