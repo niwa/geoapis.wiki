@@ -1,6 +1,6 @@
 **_geoapis_** is designed to be used as a library. See [Package Install](https://github.com/niwa/geoapis/wiki/Package-Install-Instructions) for installation instructions.
 
-# lidar_fetch.OpenTopography()
+# lidar.OpenTopography()
 This class will locally download all LiDAR tiles from datasets within the specified polygon at a specified local directory.
 
 ```
@@ -15,20 +15,39 @@ class OpenTopography:
     def __init__(self, catchment_polygon: geopandas.geodataframe.GeoDataFrame,
                  cache_path: typing.Union[str, pathlib.Path], redownload_files: bool = False,
                  download_limit_gbytes: typing.Union[int, float] = 100, verbose: bool = False)
+
+        ...
+
+    def run(self):
+        """ Query for LiDAR data within a catchment and download any that hasn't already been downloaded """
 ```
 
-# vector_fetch.Linz()
-This class will locally download all vectors from the specified LINZ Data Service layer within the specified polygon at a specified local directory.
+# vector.Linz() and vector.Lris()
+These classes share the same interface and will locally download all vectors from the specified LINZ Data Service layer within the specified polygon at a specified local directory.
 
 ```
-class Linz:
-    """ A class to manage fetching Vector data from LINZ.
-    API details at: https://www.linz.govt.nz/data/linz-data-service/guides-and-documentation/wfs-spatial-filtering
-    The specified vector layer is queried each time run is called and any vectors passing though the catchment
-    defined in the catchment_polygon are returned. 
-    """
+class Linz/Lris:
+    """ An class to manage fetching Vector data using WFS.
 
-    def __init__(self, key: str, catchment_polygon: geopandas.geodataframe.GeoDataFrame, verbose: bool = False):
+    API details at: https://www.ogc.org/standards/wfs or
+    https://www.linz.govt.nz/data/linz-data-service/guides-and-documentation/wfs-spatial-filtering
+
+    The specified vector layer is queried each time run is called, and any layer features passing though the optionally
+    defined bounding_polygon are returned. If no bounding_polygon is specified all layer features are returned.
+
+    Flexibility exists in the inputs. Only the key is required. If no bounding_polygon is specified all features in a
+    layer will be downloaded. If no crs is specified, the bounding_polygon will be used if the bounding_polygon is
+    specified. If no CRS or bounding_polygon is specified the CRS of the downloaded features will be used. """
+
+    def __init__(self, key: str, crs: int = None, bounding_polygon: geopandas.geodataframe.GeoDataFrame = None,
+                 verbose: bool = False):
         """ Load in vector information from LINZ. Specify the layer to import during run.
         """
+
+        ...
+
+    def run(self, layer: int, geometry_name: str = "") -> geopandas.GeoDataFrame:
+        """ Query for a specified layer and return a geopandas.GeoDataFrame of the vector features. If a
+        polygon_boundary is specified, only return vectors passing through this polygon. """
+
 ```
