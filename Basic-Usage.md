@@ -6,7 +6,7 @@ This saves all LiDAR datasets within the polygon in the specified location on yo
 ```
 import geoapis.lidar
 
-lidar_fetcher = geoapis.lidar.OpenTopography(polygon, r"local/path/to/folder/to/save/files",                                                          verbose=True)
+lidar_fetcher = geoapis.lidar.OpenTopography(polygon, r"local/path/to/folder/to/save/files", verbose=True)
 lidar_fetcher.run()
 ```
 
