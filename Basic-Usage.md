@@ -1,6 +1,27 @@
 **_geoapis_** is designed to be used as a library. See [Package Install](https://github.com/niwa/geoapis/wiki/Package-Install-Instructions) for installation instructions.
 
-# lidar.OpenTopography()
+# Basic usage
+## lidar.OpenTopography
+This saves all LiDAR datasets within the polygon in the specified location on your computer. Each datasets tile in the polygon is saved in a folder with the datasets name.  
+```
+import geoapis.lidar
+
+lidar_fetcher = geoapis.lidar.OpenTopography(polygon, r"local/path/to/folder/to/save/files",                                                          verbose=True)
+lidar_fetcher.run()
+```
+
+## vector.Linz or vector.Lris
+This returns unlimited vector layers from either the Linz or Lris data services. Call run for each layer you would like to be returned. The vector is returned as a geopandas.GeoDataFrame. 
+```
+import geoapis.vector
+
+vector_fetcher = geoapis.vector.Linz("LINZ_API_KEY", bounding_polygon=polygon, verbose=True)
+vector_layer_1 = vector_fetcher.run(layer_id_1)
+vector_layer_2 = vector_fetcher.run(layer_id_2)
+```
+
+# Basic Documentation
+## lidar.OpenTopography()
 This class will locally download all LiDAR tiles from datasets within the specified polygon at a specified local directory.
 
 ```
@@ -22,7 +43,7 @@ class OpenTopography:
         """ Query for LiDAR data within a catchment and download any that hasn't already been downloaded """
 ```
 
-# vector.Linz() and vector.Lris()
+## vector.Linz() and vector.Lris()
 These classes share the same interface and will locally download all vectors from the specified LINZ Data Service layer within the specified polygon at a specified local directory.
 
 ```
