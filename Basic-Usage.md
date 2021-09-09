@@ -43,11 +43,11 @@ class OpenTopography:
         """ Query for LiDAR data within a catchment and download any that hasn't already been downloaded """
 ```
 
-## vector.Linz() and vector.Lris()
+## vector.Linz(), vector.Lris(), and vector.StatsNz()
 These classes share the same interface and will locally download all vectors from the specified LINZ Data Service layer within the specified polygon at a specified local directory.
 
 ```
-class Linz/Lris:
+class Linz/Lris/StatsNz:
     """ An class to manage fetching Vector data using WFS.
 
     API details at: https://www.ogc.org/standards/wfs or
