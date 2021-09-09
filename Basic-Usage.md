@@ -10,8 +10,8 @@ lidar_fetcher = geoapis.lidar.OpenTopography(polygon, r"local/path/to/folder/to/
 lidar_fetcher.run()
 ```
 
-## vector.Linz or vector.Lris
-This returns unlimited vector layers from either the Linz or Lris data services. Call run for each layer you would like to be returned. The vector is returned as a geopandas.GeoDataFrame. 
+## vector.Linz, vector.Lris or vector.StatsNz
+This returns unlimited vector layers from either the LINZ, LRIS or Stats NZ data services. Call run for each layer you would like to be returned. The vector is returned as a geopandas.GeoDataFrame. 
 ```
 import geoapis.vector
 
