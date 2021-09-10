@@ -2,14 +2,32 @@
 
 # Basic usage
 ## lidar.OpenTopography
-This saves all LiDAR datasets within the polygon in the specified location on your computer. Each datasets tile in the polygon is saved in a folder with the datasets name.  
+This saves LiDAR datas in the specified location on your computer. Data can either be selected as being within a search polygon, by name or both. Each dataset is saved in its own folder with its dataset name. 
+
 ```
 import geoapis.lidar
 
-lidar_fetcher = geoapis.lidar.OpenTopography(polygon, r"local/path/to/folder/to/save/files", verbose=True)
+lidar_fetcher = geoapis.lidar.OpenTopography(cache_path=r"local/path/to/folder/to/save/files", search_polygon=polygon, verbose=True)
 lidar_fetcher.run()
 ```
 
+or to download only one dataset within the search polygon:
+
+```
+import geoapis.lidar
+
+lidar_fetcher = geoapis.lidar.OpenTopography(cache_path=r"local/path/to/folder/to/save/files", search_polygon=polygon, verbose=True)
+lidar_fetcher.run("Wellington_2013")
+```
+
+or to download an entire dataset:
+
+```
+import geoapis.lidar
+
+lidar_fetcher = geoapis.lidar.OpenTopography(cache_path=r"local/path/to/folder/to/save/files", verbose=True)
+lidar_fetcher.run("Wellington_2013")
+```
 ## vector.Linz, vector.Lris or vector.StatsNz
 This returns unlimited vector layers from either the LINZ, LRIS or Stats NZ data services. Call run for each layer you would like to be returned. The vector is returned as a geopandas.GeoDataFrame. 
 ```
