@@ -4,6 +4,8 @@
 ## lidar.OpenTopography
 This saves LiDAR datas in the specified location on your computer. Data can either be selected as being within a search polygon, by name or both. Each dataset is saved in its own folder with its dataset name. 
 
+### All datasets within a search polygon:
+
 ```
 import geoapis.lidar
 
@@ -12,7 +14,7 @@ lidar_fetcher = geoapis.lidar.OpenTopography(cache_path=r"local/path/to/folder/t
 lidar_fetcher.run()
 ```
 
-or to download only one dataset within the search polygon:
+### A single dataset by name within a search polygon:
 
 ```
 import geoapis.lidar
@@ -22,7 +24,7 @@ lidar_fetcher = geoapis.lidar.OpenTopography(cache_path=r"local/path/to/folder/t
 lidar_fetcher.run("Wellington_2013")
 ```
 
-or to download an entire dataset:
+### A single dataset by name:
 
 ```
 import geoapis.lidar
