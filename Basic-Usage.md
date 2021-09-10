@@ -24,7 +24,7 @@ lidar_fetcher = geoapis.lidar.OpenTopography(cache_path=r"local/path/to/folder/t
 lidar_fetcher.run("Wellington_2013")
 ```
 
-### A single dataset by name:
+### A complete single dataset by name:
 
 ```
 import geoapis.lidar
