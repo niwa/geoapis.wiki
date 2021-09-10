@@ -55,14 +55,14 @@ class OpenTopography:
     download under any dataset.
     """
 
-    def __init__(self, catchment_polygon: geopandas.geodataframe.GeoDataFrame,
-                 cache_path: typing.Union[str, pathlib.Path], redownload_files: bool = False,
+    def __init__(self, cache_path: typing.Union[str, pathlib.Path],
+                 search_polygon: geopandas.geodataframe.GeoDataFrame, redownload_files: bool = False,
                  download_limit_gbytes: typing.Union[int, float] = 100, verbose: bool = False)
 
         ...
 
     def run(self):
-        """ Query for LiDAR data within a catchment and download any that hasn't already been downloaded """
+        """ Download LiDAR dataset(s) either within a search_polygon, by name, or both """
 ```
 
 ## vector.Linz(), vector.Lris(), and vector.StatsNz()
