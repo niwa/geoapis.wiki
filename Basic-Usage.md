@@ -40,7 +40,8 @@ This returns unlimited vector layers from either any WFS data service (using `ve
 ```
 import geoapis.vector
 
-vector_fetcher = geoapis.vector.WfsQuery(key="LINZ_API_KEY", netloc_url="data.linz.govt.nz", geometry_names=['GEOMETRY', 'shape'],
+vector_fetcher = geoapis.vector.WfsQuery(key="LINZ_API_KEY", netloc_url="data.linz.govt.nz",
+                                         geometry_names=['GEOMETRY', 'shape'],
                                          bounding_polygon=polygon, verbose=True)
 vector_layer_1 = vector_fetcher.run(layer_id_1)
 vector_layer_2 = vector_fetcher.run(layer_id_2)
