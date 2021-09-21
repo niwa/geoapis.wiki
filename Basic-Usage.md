@@ -32,8 +32,22 @@ import geoapis.lidar
 lidar_fetcher = geoapis.lidar.OpenTopography(cache_path=r"local/path/to/folder/to/save/files", verbose=True)
 lidar_fetcher.run("Wellington_2013")
 ```
-## vector.Linz, vector.Lris or vector.StatsNz
-This returns unlimited vector layers from either the LINZ, LRIS or Stats NZ data services. Call run for each layer you would like to be returned. The vector is returned as a geopandas.GeoDataFrame. 
+## vector.WfsQuery, vector.Linz, vector.Lris or vector.StatsNz
+This returns unlimited vector layers from either any WFS data service (using `vector.WfsQuery`) or the LINZ, LRIS or Stats NZ data services. Call run for each layer you would like to be returned. The vector is returned as a geopandas.GeoDataFrame. The `vector.WfsQuery` class requires the `netloc_url` and `geometry_names` to be specified.
+
+### vector.WfsQuery
+
+```
+import geoapis.vector
+
+vector_fetcher = geoapis.vector.WfsQuery(key="LINZ_API_KEY", netloc_url="data.linz.govt.nz", geometry_names=['GEOMETRY', 'shape'],
+                                         bounding_polygon=polygon, verbose=True)
+vector_layer_1 = vector_fetcher.run(layer_id_1)
+vector_layer_2 = vector_fetcher.run(layer_id_2)
+```
+
+### vector.Linz, vector.Lris, vector.StatsNz
+
 ```
 import geoapis.vector
 
@@ -65,8 +79,8 @@ class OpenTopography:
         """ Download LiDAR dataset(s) either within a search_polygon, by name, or both """
 ```
 
-## vector.Linz(), vector.Lris(), and vector.StatsNz()
-These classes share the same interface and will locally download all vectors from the specified LINZ Data Service layer within the specified polygon at a specified local directory.
+## vector.WfsQuery(), vector.Linz(), vector.Lris(), and vector.StatsNz()
+These classes share the same interface and will locally download all vectors from the specified LINZ Data Service layer within the specified polygon at a specified local directory. The `vector.WfsQuery` class can be used for any WFS based data service if the `netloc_url` and `geometry_names` are specified; while the `vector.Linz`, `vector.Lris`, and `vector.StatsNz` classes can be used for specific WFS data services without specifying the `netloc_url` or `geometry_names`.
 
 ```
 class Linz/Lris/StatsNz:
