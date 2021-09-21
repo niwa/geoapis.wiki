@@ -83,6 +83,36 @@ class OpenTopography:
 ## vector.WfsQuery(), vector.Linz(), vector.Lris(), and vector.StatsNz()
 These classes share the same interface and will locally download all vectors from the specified LINZ Data Service layer within the specified polygon at a specified local directory. The `vector.WfsQuery` class can be used for any WFS based data service if the `netloc_url` and `geometry_names` are specified; while the `vector.Linz`, `vector.Lris`, and `vector.StatsNz` classes can be used for specific WFS data services without specifying the `netloc_url` or `geometry_names`.
 
+### vector.WfsQuery
+
+```
+class WfsQuery:
+    """ An class to manage fetching Vector data using WFS.
+
+    The specified vector layer is queried each time run is called, and any layer features passing though the
+    optionally defined bounding_polygon are returned. If no bounding_polygon is specified all layer features 
+    are returned.
+
+    Flexibility exists in the inputs. Only the key is required. If no bounding_polygon is specified all features
+    in a layer will be downloaded. If no crs is specified, the bounding_polygon will be used if the bounding_polygon
+    is specified. If no CRS or bounding_polygon is specified the CRS of the downloaded features will be used. """
+
+    def __init__(self, key: str, netloc_url: str, geometry_names: typing.Union[list, str], crs: int = None, 
+                 bounding_polygon: geopandas.geodataframe.GeoDataFrame = None,
+                 verbose: bool = False):
+        """ Load in vector information from the specified data service. Specify the layer to import during run.
+        """
+
+        ...
+
+    def run(self, layer: int, geometry_name: str = "") -> geopandas.GeoDataFrame:
+        """ Query for a specified layer and return a geopandas.GeoDataFrame of the vector features. If a
+        polygon_boundary is specified, only return vectors passing through this polygon. """
+
+```
+
+### vector.Linz, vector.Lris, vector.StatsNz
+
 ```
 class Linz/Lris/StatsNz:
     """ An class to manage fetching Vector data using WFS.
