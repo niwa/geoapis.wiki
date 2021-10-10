@@ -6,7 +6,7 @@ This saves LiDAR datas in the specified location on your computer. Data can eith
 
 ### All datasets within a search polygon:
 
-```
+```python
 import geoapis.lidar
 
 lidar_fetcher = geoapis.lidar.OpenTopography(cache_path=r"local/path/to/folder/to/save/files", 
@@ -16,7 +16,7 @@ lidar_fetcher.run()
 
 ### A single dataset by name within a search polygon:
 
-```
+```python
 import geoapis.lidar
 
 lidar_fetcher = geoapis.lidar.OpenTopography(cache_path=r"local/path/to/folder/to/save/files",
@@ -26,7 +26,7 @@ lidar_fetcher.run("Wellington_2013")
 
 ### A complete single dataset by name:
 
-```
+```python
 import geoapis.lidar
 
 lidar_fetcher = geoapis.lidar.OpenTopography(cache_path=r"local/path/to/folder/to/save/files", verbose=True)
@@ -37,7 +37,7 @@ This returns unlimited vector layers from either any WFS data service (using `ve
 
 ### vector.WfsQuery
 
-```
+```python
 import geoapis.vector
 
 vector_fetcher = geoapis.vector.WfsQuery(key="LINZ_API_KEY", netloc_url="data.linz.govt.nz",
@@ -49,7 +49,7 @@ vector_layer_2 = vector_fetcher.run(layer_id_2)
 
 ### vector.Linz, vector.Lris, vector.StatsNz
 
-```
+```python
 import geoapis.vector
 
 vector_fetcher = geoapis.vector.Linz("LINZ_API_KEY", bounding_polygon=polygon, verbose=True)
@@ -61,7 +61,7 @@ vector_layer_2 = vector_fetcher.run(layer_id_2)
 ## lidar.OpenTopography()
 This class will locally download all LiDAR tiles from datasets within the specified polygon at a specified local directory.
 
-```
+```python
 class OpenTopography:
     """ A class to manage fetching LiDAR data from Open Topography
     API details for querying datasets within a search rectangle at:
@@ -85,7 +85,7 @@ These classes share the same interface and will locally download all vectors fro
 
 ### vector.WfsQuery
 
-```
+```python
 class WfsQuery:
     """ An class to manage fetching Vector data using WFS.
 
@@ -113,7 +113,7 @@ class WfsQuery:
 
 ### vector.Linz, vector.Lris, vector.StatsNz
 
-```
+```python
 class Linz/Lris/StatsNz:
     """ An class to manage fetching Vector data using WFS.
 
