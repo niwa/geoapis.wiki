@@ -15,4 +15,5 @@ More information about using the `lidar` and `vector` modules can be found at th
 * [Package Requirements](https://github.com/niwa/geoapis/wiki/Package-Requirements)
 * [Package Install Instructions](https://github.com/niwa/geoapis/wiki/Package-Install-Instructions)
 * [Basic Usage](https://github.com/niwa/geoapis/wiki/Basic-Usage)
+* [API documentation](https://niwa.github.io/geoapis/)
 * [Testing](https://github.com/niwa/geoapis/wiki/Testing)
