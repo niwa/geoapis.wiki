@@ -57,7 +57,7 @@ vector_layer_2 = vector_fetcher.run(layer_id_2)
 ```
 
 # raster.Linz, raster.Lris, raster.StatsNz, raster.KoordinatesQuery
-This returns unlimited raster tiles from either any WFS data service (using `vector.WfsQuery`) or the LINZ, LRIS or Stats NZ data services. Call run for each layer you would like to be returned. The returned data is downloaded and a path to the download is returned. The `raster.KoordinatesQuery` class requires the `netloc_url` to be specified.
+This returns unlimited raster tiles from either any Koordinates data service (using `raster.KoordinatesQuery`) or the LINZ, LRIS or Stats NZ data services. Call run for each layer you would like to be returned. The returned data is downloaded and a path to the download is returned. The `raster.KoordinatesQuery` class requires the `netloc_url` to be specified.
 
 ## raster.Linz, raster.Lris, raster.StatsNz
 
