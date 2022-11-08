@@ -59,27 +59,27 @@ vector_layer_2 = vector_fetcher.run(layer_id_2)
 # raster.Linz, raster.Lris, raster.StatsNz, raster.KoordinatesQuery
 This returns unlimited raster tiles from either any WFS data service (using `vector.WfsQuery`) or the LINZ, LRIS or Stats NZ data services. Call run for each layer you would like to be returned. The returned data is downloaded and a path to the download is returned. The `raster.KoordinatesQuery` class requires the `netloc_url` to be specified.
 
-## raster.WfsQuery
+## raster.Linz, raster.Lris, raster.StatsNz
 
 ```python
 import geoapis.raster
 
-vector_fetcher = geoapis.vector.WfsQuery(key="LINZ_API_KEY", netloc_url="data.linz.govt.nz",
-                                         geometry_names=['GEOMETRY', 'shape'],
-                                         bounding_polygon=polygon, verbose=True)
-vector_layer_1 = vector_fetcher.run(layer_id_1)
-vector_layer_2 = vector_fetcher.run(layer_id_2)
+raster_fetcher = geoapis.raster.Linz("LINZ_API_KEY", cache_path=r"local/path/to/folder/to/save/files", bounding_polygon=polygon)
+raster_layer_path_1 = vector_fetcher.run(layer_id_1)
+raster_layer_path_2 = vector_fetcher.run(layer_id_2)
 ```
 
-## vector.Linz, vector.Lris, vector.StatsNz
+## raster.KoordinatesQuery
 
 ```python
-import geoapis.vector
+import geoapis.raster
 
-vector_fetcher = geoapis.vector.Linz("LINZ_API_KEY", bounding_polygon=polygon, verbose=True)
-vector_layer_1 = vector_fetcher.run(layer_id_1)
-vector_layer_2 = vector_fetcher.run(layer_id_2)
+raster_fetcher = geoapis.raster.KoordinatesQuery(key="LINZ_API_KEY", cache_path=r"local/path/to/folder/to/save/files", netloc_url="data.linz.govt.nz",
+                                                 bounding_polygon=polygon)
+raster_layer_path_1 = raster_fetcher.run(layer_id_1)
+raster_layer_path_2 = raster_fetcher.run(layer_id_2)
 ```
+
 
 # Basic Documentation
 ## lidar.OpenTopography()
