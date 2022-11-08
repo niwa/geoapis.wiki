@@ -64,7 +64,9 @@ This returns unlimited raster tiles from either any WFS data service (using `vec
 ```python
 import geoapis.raster
 
-raster_fetcher = geoapis.raster.Linz("LINZ_API_KEY", cache_path=r"local/path/to/folder/to/save/files", bounding_polygon=polygon)
+raster_fetcher = geoapis.raster.Linz("LINZ_API_KEY",
+                                     cache_path=r"local/path/to/folder/to/save/files", 
+                                     bounding_polygon=polygon)
 raster_layer_path_1 = vector_fetcher.run(layer_id_1)
 raster_layer_path_2 = vector_fetcher.run(layer_id_2)
 ```
@@ -74,7 +76,9 @@ raster_layer_path_2 = vector_fetcher.run(layer_id_2)
 ```python
 import geoapis.raster
 
-raster_fetcher = geoapis.raster.KoordinatesQuery(key="LINZ_API_KEY", cache_path=r"local/path/to/folder/to/save/files", netloc_url="data.linz.govt.nz",
+raster_fetcher = geoapis.raster.KoordinatesQuery(key="LINZ_API_KEY",
+                                                 cache_path=r"local/path/to/folder/to/save/files",
+                                                 netloc_url="data.linz.govt.nz",
                                                  bounding_polygon=polygon)
 raster_layer_path_1 = raster_fetcher.run(layer_id_1)
 raster_layer_path_2 = raster_fetcher.run(layer_id_2)
