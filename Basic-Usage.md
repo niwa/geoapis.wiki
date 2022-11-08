@@ -1,10 +1,9 @@
 **_geoapis_** is designed to be used as a library. See [Package Install](https://github.com/niwa/geoapis/wiki/Package-Install-Instructions) for installation instructions.
 
-# Basic usage
-## lidar.OpenTopography
+# lidar.OpenTopography
 This saves LiDAR datas in the specified location on your computer. Data can either be selected as being within a search polygon, by name or both. Each dataset is saved in its own folder with its dataset name. 
 
-### All datasets within a search polygon:
+## All datasets within a search polygon:
 
 ```python
 import geoapis.lidar
@@ -14,7 +13,7 @@ lidar_fetcher = geoapis.lidar.OpenTopography(cache_path=r"local/path/to/folder/t
 lidar_fetcher.run()
 ```
 
-### A single dataset by name within a search polygon:
+## A single dataset by name within a search polygon:
 
 ```python
 import geoapis.lidar
@@ -24,7 +23,7 @@ lidar_fetcher = geoapis.lidar.OpenTopography(cache_path=r"local/path/to/folder/t
 lidar_fetcher.run("Wellington_2013")
 ```
 
-### A complete single dataset by name:
+## A complete single dataset by name:
 
 ```python
 import geoapis.lidar
@@ -32,10 +31,10 @@ import geoapis.lidar
 lidar_fetcher = geoapis.lidar.OpenTopography(cache_path=r"local/path/to/folder/to/save/files", verbose=True)
 lidar_fetcher.run("Wellington_2013")
 ```
-## vector.WfsQuery, vector.Linz, vector.Lris or vector.StatsNz
+# vector.WfsQuery, vector.Linz, vector.Lris or vector.StatsNz
 This returns unlimited vector layers from either any WFS data service (using `vector.WfsQuery`) or the LINZ, LRIS or Stats NZ data services. Call run for each layer you would like to be returned. The vector is returned as a geopandas.GeoDataFrame. The `vector.WfsQuery` class requires the `netloc_url` and `geometry_names` to be specified.
 
-### vector.WfsQuery
+## vector.WfsQuery
 
 ```python
 import geoapis.vector
@@ -47,7 +46,32 @@ vector_layer_1 = vector_fetcher.run(layer_id_1)
 vector_layer_2 = vector_fetcher.run(layer_id_2)
 ```
 
-### vector.Linz, vector.Lris, vector.StatsNz
+## vector.Linz, vector.Lris, vector.StatsNz
+
+```python
+import geoapis.vector
+
+vector_fetcher = geoapis.vector.Linz("LINZ_API_KEY", bounding_polygon=polygon, verbose=True)
+vector_layer_1 = vector_fetcher.run(layer_id_1)
+vector_layer_2 = vector_fetcher.run(layer_id_2)
+```
+
+# raster.Linz, raster.Lris, raster.StatsNz, raster.KoordinatesQuery
+This returns unlimited raster tiles from either any WFS data service (using `vector.WfsQuery`) or the LINZ, LRIS or Stats NZ data services. Call run for each layer you would like to be returned. The returned data is downloaded and a path to the download is returned. The `raster.KoordinatesQuery` class requires the `netloc_url` to be specified.
+
+## raster.WfsQuery
+
+```python
+import geoapis.raster
+
+vector_fetcher = geoapis.vector.WfsQuery(key="LINZ_API_KEY", netloc_url="data.linz.govt.nz",
+                                         geometry_names=['GEOMETRY', 'shape'],
+                                         bounding_polygon=polygon, verbose=True)
+vector_layer_1 = vector_fetcher.run(layer_id_1)
+vector_layer_2 = vector_fetcher.run(layer_id_2)
+```
+
+## vector.Linz, vector.Lris, vector.StatsNz
 
 ```python
 import geoapis.vector
