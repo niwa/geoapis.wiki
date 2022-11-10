@@ -3,7 +3,7 @@ This package is published:
 * [conda-forge/geoapis](https://anaconda.org/conda-forge/geoapis)
 * [geoapis PyPI](https://pypi.org/project/geoapis/)
 
-Conda is recommended due to difficulties installing geopandas (a dependency) with pip on Windows. See the [Wiki Install Instructions](https://github.com/niwa/geoapis/wiki/Package-Install-Instructions) for more information.
+Conda is recommended due to difficulties installing geopandas (a dependency) with pip on Windows. 
 
 # Import using pip install git+
 You can use this package by using pip to install the package and dependencies. The following commands show how to do this in a conda terminal using the `environment.yml` in the repository root.
