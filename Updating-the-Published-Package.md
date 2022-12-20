@@ -14,15 +14,23 @@ twine check dist/*
 ```
    * It can be a good idea to unzip and check the contents are as expected
 3. Upload to PyPI test
-`twine upload -r testpypi dist/*`
+```
+twine upload -r testpypi dist/*
+```
    a. Username and password from Chrome settings passwords
    b. View at the listed URL
 4. Optional - try install from PyPI test - will likely give a Geopandas error
-`python -m pip install -i https://test.pypi.org/simple package-name`
+```
+python -m pip install -i https://test.pypi.org/simple package-name
+```
 5. Upload  to PyPI
-`twine upload dist/*`
+```
+twine upload dist/*`
+```
    a. Username and password from Chrome settings passwords
    b. View at the listed URL
+
+These instructions are based off the [tutorial](https://realpython.com/pypi-publish-python-package/#publish-your-package-to-pypi)
 
 # conda-forge
 There is already a conda-forge feedstock for geoapis at [conda-forge/geoapis-feedstock](https://github.com/conda-forge/geoapis-feedstock)
