@@ -37,28 +37,33 @@ These instructions are based off the [tutorial](https://realpython.com/pypi-publ
 # conda-forge
 There is already a conda-forge feedstock for geoapis at [conda-forge/geoapis-feedstock](https://github.com/conda-forge/geoapis-feedstock)
 
+### 1. once the PyPI package has been updated the geoapis conda-forge feedstock should be automatically updates - apparently!
+### 2. But if you are impatient you can:
 
-### conda-forge first time setup
-1. Create a conda environment for creating a recipe from
+
+## conda-forge first time setup
+### 1. Create a conda environment for creating a recipe from
 
 ```
 		conda create -n conda python=3.10
 		conda install -c conda-forge grayskull
 		conda activate conda
 ```
-2. Fork staged-recipe (in repository folder) and move into the recipe subfolder
+### 2. Fork staged-recipe (in repository folder) and move into the recipe subfolder
 ```
 		git clone git@github.com:conda-forge/staged-recipes.git
 		cd ..\staged-recipes\recipes
 ```
-3. Create recipes (in the staged-recipes recipes folder)
+### 3. Create recipes (in the staged-recipes recipes folder)
 ```
 		grayskull pypi your_package_name
 ```
-		a. Or
-		b. Release on Github - https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository
-		grayskull pypi https://github.com/path/to/repository
-		c. Edit the generated meta.ymal file in the package_name folder based on the example
-		d. Commit and push the meta.ymal file to the fork
-Create a new pull request & wait for review
+   a. Or
+   b. Release on Github - https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository
+```
+grayskull pypi https://github.com/path/to/repository
+```
+c. Edit the generated meta.ymal file in the package_name folder based on the example
+d. Commit and push the meta.ymal file to the fork
+### 4. Create a new pull request & wait for review
 
