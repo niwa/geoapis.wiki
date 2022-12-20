@@ -42,7 +42,7 @@ There is already a conda-forge feedstock for geoapis at [conda-forge/geoapis-fee
 		conda create -n conda python=3.10
 		conda install -c conda-forge grayskull
 		conda activate conda
-``
+```
 	2. Fork staged-recipe (in repository folder) and move into the recipe subfolder
 ```
 		git clone git@github.com:conda-forge/staged-recipes.git
