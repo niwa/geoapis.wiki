@@ -45,7 +45,9 @@ There is already a conda-forge feedstock for geoapis at [conda-forge/geoapis-fee
    b. Reset build number to 0
 
      c. Update SHA256 with latest has from PyPI - go to history 
+
         - click on latest version
+
         - click on options for the tar.gz
 3. Push changes to GitHub and open PR
 4. Merge PR when all tests pass
