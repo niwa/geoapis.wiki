@@ -38,6 +38,7 @@ There is already a conda-forge feedstock for geoapis at [conda-forge/geoapis-fee
 
 ### conda-forge first time setup
 	1. Create a conda environment for creating a recipe from
+
 ```
 		conda create -n conda python=3.10
 		conda install -c conda-forge grayskull
