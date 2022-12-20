@@ -17,3 +17,4 @@ More information about using the `lidar`, `raster` and `vector` modules can be f
 * [Basic Usage](https://github.com/niwa/geoapis/wiki/Basic-Usage)
 * [API documentation](https://niwa.github.io/geoapis/)
 * [Testing](https://github.com/niwa/geoapis/wiki/Testing)
+* [Updating the Published Package](https://github.com/niwa/geoapis/wiki/Updating-the-Published-Package)
