@@ -25,7 +25,7 @@ python -m pip install -i https://test.pypi.org/simple package-name
 ```
 ### 5. Upload  to PyPI
 ```
-twine upload dist/*`
+twine upload dist/*
 ```
    * Username and password from Chrome settings passwords
    * View at the listed URL
@@ -49,7 +49,7 @@ There is already a conda-forge feedstock for geoapis at [conda-forge/geoapis-fee
 		cd ..\staged-recipes\recipes
 ```
 	3. Create recipes (in the staged-recipes recipes folder)
-``
+```
 		grayskull pypi your_package_name
 ```
 		a. Or
