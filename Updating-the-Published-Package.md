@@ -35,10 +35,18 @@ These instructions are based off the [tutorial](https://realpython.com/pypi-publ
 
 
 # conda-forge
-There is already a conda-forge feedstock for geoapis at [conda-forge/geoapis-feedstock](https://github.com/conda-forge/geoapis-feedstock)
+There is already a conda-forge feedstock for geoapis at [conda-forge/geoapis-feedstock](https://github.com/conda-forge/geoapis-feedstock). See the [readme](https://github.com/conda-forge/geoapis-feedstock#readme) for detailed instructions - some of which are copied below:
 
-### 1. once the PyPI package has been updated the geoapis conda-forge feedstock should be automatically updates - apparently!
-### 2. But if you are impatient you can:
+Fork feedstock
+3. Update recipe (meta.yml):
+    a. Package version
+    b. Reset build number to 0
+    c. Update SHA256 with latest has from PyPI - go to history - click on latest version
+       - click on options for the tar.gz
+4. Push changes to GitHub and open PR
+5. Merge PR when all tests pass
+
+Or read this detailed [Conda-Forge maintainers page](https://conda-forge.org/docs/maintainer/updating_pkgs.html#example-workflow-for-updating-a-package).
 
 
 ## conda-forge first time setup
