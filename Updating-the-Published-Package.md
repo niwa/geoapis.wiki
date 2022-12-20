@@ -17,8 +17,8 @@ twine check dist/*
 ```
 twine upload -r testpypi dist/*
 ```
-   a. Username and password from Chrome settings passwords
-   b. View at the listed URL
+   * Username and password from Chrome settings passwords
+   * View at the listed URL
 4. Optional - try install from PyPI test - will likely give a Geopandas error
 ```
 python -m pip install -i https://test.pypi.org/simple package-name
@@ -27,8 +27,8 @@ python -m pip install -i https://test.pypi.org/simple package-name
 ```
 twine upload dist/*`
 ```
-   a. Username and password from Chrome settings passwords
-   b. View at the listed URL
+   * Username and password from Chrome settings passwords
+   * View at the listed URL
 
 These instructions are based off the [tutorial](https://realpython.com/pypi-publish-python-package/#publish-your-package-to-pypi)
 
