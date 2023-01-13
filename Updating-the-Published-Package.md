@@ -21,7 +21,7 @@ twine upload -r testpypi dist/*
    * View at the listed URL
 ### 4. Optional - try install from PyPI test - will likely give a Geopandas error
 ```
-python -m pip install -i https://test.pypi.org/simple package-name
+python -m pip install -i https://test.pypi.org/geoapis
 ```
 ### 5. Upload  to PyPI
 ```
